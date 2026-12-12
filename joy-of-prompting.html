@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Joy of Prompting · Kevin Sotka</title>
+  <meta name="description" content="The Joy of Prompting: short, calm videos where one plain sentence turns into something real. For people who are curious about AI, or wary of it.">
+  <link rel="canonical" href="https://kevinsotka.com/joy-of-prompting.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kevin Sotka">
+  <meta property="og:title" content="The Joy of Prompting">
+  <meta property="og:description" content="The Joy of Prompting: short, calm videos where one plain sentence turns into something real. For people who are curious about AI, or wary of it.">
+  <meta property="og:url" content="https://kevinsotka.com/joy-of-prompting.html">
+  <meta property="og:image" content="https://kevinsotka.com/assets/headshot.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="The Joy of Prompting">
+  <meta name="twitter:description" content="The Joy of Prompting: short, calm videos where one plain sentence turns into something real. For people who are curious about AI, or wary of it.">
+  <meta name="twitter:image" content="https://kevinsotka.com/assets/headshot.jpg">
+  <link rel="icon" type="image/png" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --ink:#10110f;
+      --ink-70:#3b3d37;
+      --paper:#f4f1e8;
+      --acid:#d7ff3f;
+      --acid-dk:#c4ee28;
+      --orange:#ff6a35;
+      --line:rgba(16,17,15,.16);
+      --white:#fffdf7;
+      --serif:Georgia,"Times New Roman",serif;
+      --sans:Archivo,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+      --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.45}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1240px,calc(100% - 48px));margin:auto}
+    em{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.03em}
+
+    /* nav */
+    .nav{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
+    .mark{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:-.06em;font-size:22px}
+    .mark span{font-family:var(--serif);font-weight:400;font-style:italic}
+    .mark img{width:30px;height:30px;border-radius:6px}
+    .navlinks{display:flex;gap:26px;font-size:14px}
+    .navlinks a{opacity:.7}.navlinks a:hover{opacity:1}
+    .navcta{padding:11px 16px;border:1px solid var(--ink);border-radius:999px;font-weight:800;font-size:13px;background:var(--acid)}
+    .navcta:hover{background:var(--acid-dk)}
+
+    .hero{padding:74px 0 68px;border-bottom:1px solid var(--line)}
+    .hero-grid{display:grid;grid-template-columns:1.5fr .7fr;gap:50px;align-items:end}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.1em;margin-bottom:26px}
+    .dot{width:9px;height:9px;background:var(--orange);border-radius:50%;display:inline-block}
+    h1{font-size:clamp(46px,6.4vw,92px);line-height:.92;letter-spacing:-.07em;margin:0 0 28px;font-weight:900;max-width:14ch}
+    .hero-copy{font-size:clamp(18px,1.9vw,25px);line-height:1.3;max-width:640px;margin:0}
+    .hero-actions{display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin-top:34px}
+    .hero-actions .note{font-size:15px;color:var(--ink-70);max-width:32ch}
+    .button{display:inline-flex;padding:15px 21px;border-radius:999px;font-weight:800;font-size:15px;border:1px solid var(--ink);transition:transform .18s ease,background .18s ease}
+    .button:hover{transform:translateY(-2px)}
+    .primary{background:var(--ink);color:var(--paper)}
+    .meter{border:1px solid var(--ink);background:var(--white);font:800 14px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+    .meter div{display:flex;justify-content:space-between;gap:20px;padding:16px 18px}
+    .meter div + div{border-top:1px solid var(--ink);background:var(--acid)}
+
+    section{padding:100px 0;border-bottom:1px solid var(--line)}
+    .section-head{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;margin-bottom:58px}
+    .kicker{font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.12em}
+    h2{font-size:clamp(40px,5.6vw,74px);line-height:.94;letter-spacing:-.065em;margin:0;max-width:19ch;font-weight:900}
+    .lead{font-size:20px;line-height:1.45;max-width:66ch;color:var(--ink-70);margin:22px 0 0}
+
+    .eps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+    .ep{padding:22px 18px 28px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--white);min-height:220px}
+    .ep-tease{background:var(--acid)}
+    .ep .n,.prompt .n{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;opacity:.6}
+    .ep h3{font-size:20px;line-height:1.05;margin:38px 0 10px;letter-spacing:-.035em;font-weight:800}
+    .ep p{font-size:14px;margin:0;color:var(--ink-70)}
+
+    .prompts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .prompt{border:1px solid var(--ink);padding:28px;background:var(--white);display:flex;flex-direction:column;gap:14px}
+    .prompt h3{font-size:26px;line-height:1.02;letter-spacing:-.04em;margin:18px 0 0;font-weight:900}
+    .prompt blockquote{margin:0;padding:16px;background:var(--paper);border-left:3px solid var(--orange);font-family:var(--serif);font-size:17px;line-height:1.4}
+    .copy{align-self:flex-start;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.08em;padding:10px 14px;border:1px solid var(--ink);border-radius:999px;background:var(--acid);cursor:pointer;color:var(--ink)}
+    .copy:hover{background:var(--acid-dk)}
+    .expect{margin:0;font-size:15px;color:var(--ink-70)}
+    .safety{margin:28px 0 0;font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+
+    .closing{border-bottom:0;background:var(--ink);color:var(--paper)}
+    .closing .line{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3.6vw,44px);line-height:1.1;letter-spacing:-.02em;max-width:30ch;margin:0}
+    .closing .sig{font:700 13px var(--mono);text-transform:uppercase;letter-spacing:.08em;opacity:.65;margin:22px 0 34px}
+    .closing .button{background:var(--acid);color:var(--ink)}
+
+    footer.site-footer{padding:28px 0;font-size:13px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .small{font:12px var(--mono);opacity:.55}
+
+    @media(max-width:1000px){.eps{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:850px){
+      .navlinks{display:none}
+      .hero-grid,.section-head,.prompts{grid-template-columns:1fr}
+      .hero{padding-top:54px}
+      section{padding:74px 0}
+    }
+    @media(max-width:560px){
+      .wrap{width:min(100% - 30px,1240px)}
+      h1{font-size:44px}
+      .eps{grid-template-columns:1fr}
+      .ep{min-height:0}
+    }
+  </style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="mark" href="index.html"><img src="assets/logo.png" alt="" width="30" height="30">KEVIN <span>Sotka</span></a>
+  <nav class="navlinks">
+    <a href="#show">The show</a>
+    <a href="#episodes">Episodes</a>
+    <a href="#try">Try one tonight</a>
+    <a href="index.html">Home</a>
+  </nav>
+  <a class="navcta" href="https://www.youtube.com/channel/UCXjEt8_LbS8QhRSessrKehA?sub_confirmation=1">Subscribe</a>
+</header>
+
+<main>
+
+<div class="wrap hero">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow"><i class="dot"></i> A video series / coming soon</div>
+      <h1>The Joy of <em>Prompting.</em></h1>
+      <p class="hero-copy">Short, calm videos where one sentence turns into something real. No experience needed, and nothing you can break.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="https://www.youtube.com/channel/UCXjEt8_LbS8QhRSessrKehA?sub_confirmation=1">Subscribe on YouTube</a>
+        <span class="note">Subscribe to hear when new episodes come out.</span>
+      </div>
+    </div>
+    <div class="meter" aria-hidden="true">
+      <div><span>Prompt</span><span>2%</span></div>
+      <div><span>Context</span><span>98%</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="show">
+  <div class="wrap section-head">
+    <div class="kicker">The show</div>
+    <div>
+      <h2>One plain sentence. One <em>finished</em> thing.</h2>
+      <p class="lead">Each episode starts with one plain sentence typed into an AI tool, and ends with a finished thing on the desk: a newsletter, a game, a family history. The mistakes stay in. Five to nine minutes, and nobody gets made fun of. Your host is Doc, who is never in a hurry.</p>
+    </div>
+  </div>
+</section>
+
+<section id="episodes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Coming soon</div>
+      <div>
+        <h2>Ordinary problems, <em>finished</em> things.</h2>
+        <p class="lead">Ten episodes, each one taking something from real life and turning it into something useful. Here are the first four. Subscribe on YouTube and they will show up as they are released.</p>
+      </div>
+    </div>
+    <div class="eps">
+      <article class="ep"><div class="n">Episode 01</div><h3>One Page, Your Whole Life</h3><p>Turn the scattered bits of your week into one tidy page.</p></article>
+      <article class="ep"><div class="n">Episode 02</div><h3>The Newsletter That Writes Itself</h3><p>A weekly newsletter for your group, written in minutes.</p></article>
+      <article class="ep"><div class="n">Episode 03</div><h3>Too Many Projects</h3><p>When everything feels important, get help picking one.</p></article>
+      <article class="ep"><div class="n">Episode 04</div><h3>A Game With a Leaderboard, Before Bedtime</h3><p>Make a simple game a kid will actually play.</p></article>
+      <article class="ep ep-tease"><div class="n">Episodes 05 to 10</div><h3>Six more on the way.</h3><p>A family mystery, a shoebox of old paper, a bedtime story that takes requests, and one small habit that makes all of it work.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="try">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Try one tonight</div>
+      <div>
+        <h2>You don&rsquo;t have to wait for the <em>show.</em></h2>
+        <p class="lead">Ten small things to try. Copy any of them into ChatGPT, Claude, or Gemini. The free versions work fine. Notice how much better it gets when you tell it about yourself.</p>
+      </div>
+    </div>
+    <div class="prompts">
+      <article class="prompt">
+        <div class="n">Prompt 01</div>
+        <h3>Plan a week of dinners</h3>
+        <blockquote>I&#x27;m cooking for two this week. We like soup, we don&#x27;t like spicy food, and I have about 30 minutes a night. Give me five dinners and one shopping list.</blockquote>
+        <button class="copy" type="button" data-text="I&#x27;m cooking for two this week. We like soup, we don&#x27;t like spicy food, and I have about 30 minutes a night. Give me five dinners and one shopping list.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A usable plan. Tell it what you didn&#x27;t like and it will fix it.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 02</div>
+        <h3>Play with the grandkids</h3>
+        <blockquote>My grandkids are 6 and 9 and they&#x27;re staying with me Saturday. They like dinosaurs and building things. Give me three rainy-day activities using things I probably already have in the house.</blockquote>
+        <button class="copy" type="button" data-text="My grandkids are 6 and 9 and they&#x27;re staying with me Saturday. They like dinosaurs and building things. Give me three rainy-day activities using things I probably already have in the house.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> Ideas you can start in five minutes. Tell it what&#x27;s actually in your cupboards and it will adjust.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 03</div>
+        <h3>Plan a trip</h3>
+        <blockquote>My sister and I want four days somewhere warm in March. We walk slowly, we love gardens and good lunches, and we don&#x27;t want to rent a car. Suggest three places and a rough plan for one of them.</blockquote>
+        <button class="copy" type="button" data-text="My sister and I want four days somewhere warm in March. We walk slowly, we love gardens and good lunches, and we don&#x27;t want to rent a car. Suggest three places and a rough plan for one of them.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A short list with reasons. Pick one and ask it to fill in the details.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 04</div>
+        <h3>Get ready for a doctor&#x27;s visit</h3>
+        <blockquote>I have a checkup next week. I&#x27;ve been sleeping badly and my knee aches on stairs. Help me write a short list of what to tell the doctor and what to ask, so I don&#x27;t forget once I&#x27;m in the room.</blockquote>
+        <button class="copy" type="button" data-text="I have a checkup next week. I&#x27;ve been sleeping badly and my knee aches on stairs. Help me write a short list of what to tell the doctor and what to ask, so I don&#x27;t forget once I&#x27;m in the room.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A one-page list to bring along. It helps you ask good questions; your doctor still gives the answers.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 05</div>
+        <h3>Make sense of paperwork</h3>
+        <blockquote>Here&#x27;s a letter from my insurance company. Explain what it&#x27;s asking me to do, in plain English, and tell me what I should ask them on the phone.</blockquote>
+        <button class="copy" type="button" data-text="Here&#x27;s a letter from my insurance company. Explain what it&#x27;s asking me to do, in plain English, and tell me what I should ask them on the phone.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A clear summary and a short list of questions. Paste the letter in after the prompt, with account numbers removed.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 06</div>
+        <h3>Write a hard note</h3>
+        <blockquote>Help me write a short, kind note to a friend whose husband just passed. We&#x27;ve known each other 40 years and I don&#x27;t want it to sound like a greeting card.</blockquote>
+        <button class="copy" type="button" data-text="Help me write a short, kind note to a friend whose husband just passed. We&#x27;ve known each other 40 years and I don&#x27;t want it to sound like a greeting card.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A draft you&#x27;ll want to change. That&#x27;s the point, so change it.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 07</div>
+        <h3>Write the league newsletter</h3>
+        <blockquote>Write this week&#x27;s newsletter for our family fantasy football league. Here are the scores. Be funny, be a little mean to whoever is in last place, and keep it short.</blockquote>
+        <button class="copy" type="button" data-text="Write this week&#x27;s newsletter for our family fantasy football league. Here are the scores. Be funny, be a little mean to whoever is in last place, and keep it short.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A newsletter people will actually read. Paste in the scores and a few names and it gets much funnier.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 08</div>
+        <h3>Start a family history</h3>
+        <blockquote>My grandmother was born around 1910 in Minnesota, and I only know her maiden name and the town. Tell me where to start looking, and what questions to ask my cousins.</blockquote>
+        <button class="copy" type="button" data-text="My grandmother was born around 1910 in Minnesota, and I only know her maiden name and the town. Tell me where to start looking, and what questions to ask my cousins.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A starting checklist. Ask it what it&#x27;s unsure about, and it will tell you.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 09</div>
+        <h3>Keep a houseplant alive</h3>
+        <blockquote>I have a peace lily by a north window and the leaves keep turning yellow. I water it every Sunday. What am I doing wrong, and what should I try first?</blockquote>
+        <button class="copy" type="button" data-text="I have a peace lily by a north window and the leaves keep turning yellow. I water it every Sunday. What am I doing wrong, and what should I try first?">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A likely cause and one thing to change. Tell it what happened a week later.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 10</div>
+        <h3>Pick one project</h3>
+        <blockquote>I have too many things I want to do this year: clean out the garage, learn watercolor, write down family recipes, and plan a reunion. Help me pick one to start this month, and tell me why.</blockquote>
+        <button class="copy" type="button" data-text="I have too many things I want to do this year: clean out the garage, learn watercolor, write down family recipes, and plan a reunion. Help me pick one to start this month, and tell me why.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A choice with reasons. If you disagree, say so; it&#x27;s your call, not the computer&#x27;s.</p>
+      </article>
+    </div>
+    <p class="safety">Leave out passwords, account numbers, and anything you wouldn&rsquo;t put on a postcard.</p>
+  </div>
+</section>
+
+<section class="closing">
+  <div class="wrap">
+    <p class="line">This show is for people who&rsquo;ve been told AI is either magic or a menace. It&rsquo;s neither. It&rsquo;s a tool, and you&rsquo;re allowed to enjoy it.</p>
+    <div class="sig">Doc</div>
+    <a class="button" href="https://www.youtube.com/channel/UCXjEt8_LbS8QhRSessrKehA?sub_confirmation=1">Subscribe on YouTube</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap site-footer">
+  <div>© 2026 Kevin Sotka · Vancouver, WA · <a href="index.html">Home</a></div>
+  <div class="small">LEARN / TEACH / CREATE</div>
+</footer>
+
+<script>
+  document.querySelectorAll('.copy').forEach(function(b){
+    b.addEventListener('click', function(){
+      navigator.clipboard.writeText(b.dataset.text).then(function(){
+        b.textContent = 'Copied';
+        setTimeout(function(){ b.textContent = 'Copy prompt'; }, 1800);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
