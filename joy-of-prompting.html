@@ -76,12 +76,12 @@
 
     .eps{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
     .ep{padding:22px 18px 28px;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink);background:var(--white);min-height:220px}
-    .ep:nth-child(5){background:var(--acid)}
+    .ep-tease{background:var(--acid)}
     .ep .n,.prompt .n{font:700 11px var(--mono);text-transform:uppercase;letter-spacing:.1em;opacity:.6}
     .ep h3{font-size:20px;line-height:1.05;margin:38px 0 10px;letter-spacing:-.035em;font-weight:800}
     .ep p{font-size:14px;margin:0;color:var(--ink-70)}
 
-    .prompts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .prompts{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
     .prompt{border:1px solid var(--ink);padding:28px;background:var(--white);display:flex;flex-direction:column;gap:14px}
     .prompt h3{font-size:26px;line-height:1.02;letter-spacing:-.04em;margin:18px 0 0;font-weight:900}
     .prompt blockquote{margin:0;padding:16px;background:var(--paper);border-left:3px solid var(--orange);font-family:var(--serif);font-size:17px;line-height:1.4}
@@ -151,7 +151,7 @@
     <div class="kicker">The show</div>
     <div>
       <h2>One plain sentence. One <em>finished</em> thing.</h2>
-      <p class="lead">Each episode starts with one plain sentence typed into an AI tool, and ends with a finished thing on the desk: a newsletter, a game, a family history. The mistakes stay in. Five to nine minutes, and nobody gets made fun of.</p>
+      <p class="lead">Each episode starts with one plain sentence typed into an AI tool, and ends with a finished thing on the desk: a newsletter, a game, a family history. The mistakes stay in. Five to nine minutes, and nobody gets made fun of. Your host is Doc, who is never in a hurry.</p>
     </div>
   </div>
 </section>
@@ -161,8 +161,8 @@
     <div class="section-head">
       <div class="kicker">Coming soon</div>
       <div>
-        <h2>Ten episodes, ten <em>ordinary</em> problems.</h2>
-        <p class="lead">Each one takes something from real life and turns it into something useful. Subscribe on YouTube and they will show up as they are released.</p>
+        <h2>Ordinary problems, <em>finished</em> things.</h2>
+        <p class="lead">Ten episodes, each one taking something from real life and turning it into something useful. Here are the first four. Subscribe on YouTube and they will show up as they are released.</p>
       </div>
     </div>
     <div class="eps">
@@ -170,12 +170,7 @@
       <article class="ep"><div class="n">Episode 02</div><h3>The Newsletter That Writes Itself</h3><p>A weekly newsletter for your group, written in minutes.</p></article>
       <article class="ep"><div class="n">Episode 03</div><h3>Too Many Projects</h3><p>When everything feels important, get help picking one.</p></article>
       <article class="ep"><div class="n">Episode 04</div><h3>A Game With a Leaderboard, Before Bedtime</h3><p>Make a simple game a kid will actually play.</p></article>
-      <article class="ep"><div class="n">Episode 05</div><h3>The Happy Little Context File</h3><p>The one small habit behind everything in this show.</p></article>
-      <article class="ep"><div class="n">Episode 06</div><h3>Great-Great-Grandma&rsquo;s Paper Trail</h3><p>Start tracing a family story with the papers you already have.</p></article>
-      <article class="ep"><div class="n">Episode 07</div><h3>Happy Accidents</h3><p>What to do when it gets something wrong.</p></article>
-      <article class="ep"><div class="n">Episode 08</div><h3>The Shoebox</h3><p>Turn a box of paper into something you can search.</p></article>
-      <article class="ep"><div class="n">Episode 09</div><h3>The Bedtime Story Machine</h3><p>A bedtime story your kid gets to steer.</p></article>
-      <article class="ep"><div class="n">Episode 10</div><h3>Your Turn</h3><p>We build something from a viewer&rsquo;s idea.</p></article>
+      <article class="ep ep-tease"><div class="n">Episodes 05 to 10</div><h3>Six more on the way.</h3><p>A family mystery, a shoebox of old paper, a bedtime story that takes requests, and one small habit that makes all of it work.</p></article>
     </div>
   </div>
 </section>
@@ -186,30 +181,79 @@
       <div class="kicker">Try one tonight</div>
       <div>
         <h2>You don&rsquo;t have to wait for the <em>show.</em></h2>
-        <p class="lead">Copy any of these into ChatGPT, Claude, or Gemini. The free versions work fine. Notice how much better it gets when you tell it about yourself.</p>
+        <p class="lead">Ten small things to try. Copy any of them into ChatGPT, Claude, or Gemini. The free versions work fine. Notice how much better it gets when you tell it about yourself.</p>
       </div>
     </div>
     <div class="prompts">
       <article class="prompt">
-        <div class="n">Prompt 1</div>
+        <div class="n">Prompt 01</div>
         <h3>Plan a week of dinners</h3>
         <blockquote>I&#x27;m cooking for two this week. We like soup, we don&#x27;t like spicy food, and I have about 30 minutes a night. Give me five dinners and one shopping list.</blockquote>
         <button class="copy" type="button" data-text="I&#x27;m cooking for two this week. We like soup, we don&#x27;t like spicy food, and I have about 30 minutes a night. Give me five dinners and one shopping list.">Copy prompt</button>
         <p class="expect"><strong>What to expect:</strong> A usable plan. Tell it what you didn&#x27;t like and it will fix it.</p>
       </article>
       <article class="prompt">
-        <div class="n">Prompt 2</div>
+        <div class="n">Prompt 02</div>
+        <h3>Play with the grandkids</h3>
+        <blockquote>My grandkids are 6 and 9 and they&#x27;re staying with me Saturday. They like dinosaurs and building things. Give me three rainy-day activities using things I probably already have in the house.</blockquote>
+        <button class="copy" type="button" data-text="My grandkids are 6 and 9 and they&#x27;re staying with me Saturday. They like dinosaurs and building things. Give me three rainy-day activities using things I probably already have in the house.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> Ideas you can start in five minutes. Tell it what&#x27;s actually in your cupboards and it will adjust.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 03</div>
+        <h3>Plan a trip</h3>
+        <blockquote>My sister and I want four days somewhere warm in March. We walk slowly, we love gardens and good lunches, and we don&#x27;t want to rent a car. Suggest three places and a rough plan for one of them.</blockquote>
+        <button class="copy" type="button" data-text="My sister and I want four days somewhere warm in March. We walk slowly, we love gardens and good lunches, and we don&#x27;t want to rent a car. Suggest three places and a rough plan for one of them.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A short list with reasons. Pick one and ask it to fill in the details.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 04</div>
+        <h3>Get ready for a doctor&#x27;s visit</h3>
+        <blockquote>I have a checkup next week. I&#x27;ve been sleeping badly and my knee aches on stairs. Help me write a short list of what to tell the doctor and what to ask, so I don&#x27;t forget once I&#x27;m in the room.</blockquote>
+        <button class="copy" type="button" data-text="I have a checkup next week. I&#x27;ve been sleeping badly and my knee aches on stairs. Help me write a short list of what to tell the doctor and what to ask, so I don&#x27;t forget once I&#x27;m in the room.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A one-page list to bring along. It helps you ask good questions; your doctor still gives the answers.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 05</div>
+        <h3>Make sense of paperwork</h3>
+        <blockquote>Here&#x27;s a letter from my insurance company. Explain what it&#x27;s asking me to do, in plain English, and tell me what I should ask them on the phone.</blockquote>
+        <button class="copy" type="button" data-text="Here&#x27;s a letter from my insurance company. Explain what it&#x27;s asking me to do, in plain English, and tell me what I should ask them on the phone.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A clear summary and a short list of questions. Paste the letter in after the prompt, with account numbers removed.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 06</div>
         <h3>Write a hard note</h3>
         <blockquote>Help me write a short, kind note to a friend whose husband just passed. We&#x27;ve known each other 40 years and I don&#x27;t want it to sound like a greeting card.</blockquote>
         <button class="copy" type="button" data-text="Help me write a short, kind note to a friend whose husband just passed. We&#x27;ve known each other 40 years and I don&#x27;t want it to sound like a greeting card.">Copy prompt</button>
         <p class="expect"><strong>What to expect:</strong> A draft you&#x27;ll want to change. That&#x27;s the point, so change it.</p>
       </article>
       <article class="prompt">
-        <div class="n">Prompt 3</div>
-        <h3>Explain something confusing</h3>
-        <blockquote>Here&#x27;s a letter from my insurance company. Explain what it&#x27;s asking me to do, in plain English, and tell me what I should ask them on the phone.</blockquote>
-        <button class="copy" type="button" data-text="Here&#x27;s a letter from my insurance company. Explain what it&#x27;s asking me to do, in plain English, and tell me what I should ask them on the phone.">Copy prompt</button>
-        <p class="expect"><strong>What to expect:</strong> A clear summary and a short list of questions. Paste the letter in after the prompt, with account numbers removed.</p>
+        <div class="n">Prompt 07</div>
+        <h3>Write the league newsletter</h3>
+        <blockquote>Write this week&#x27;s newsletter for our family fantasy football league. Here are the scores. Be funny, be a little mean to whoever is in last place, and keep it short.</blockquote>
+        <button class="copy" type="button" data-text="Write this week&#x27;s newsletter for our family fantasy football league. Here are the scores. Be funny, be a little mean to whoever is in last place, and keep it short.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A newsletter people will actually read. Paste in the scores and a few names and it gets much funnier.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 08</div>
+        <h3>Start a family history</h3>
+        <blockquote>My grandmother was born around 1910 in Minnesota, and I only know her maiden name and the town. Tell me where to start looking, and what questions to ask my cousins.</blockquote>
+        <button class="copy" type="button" data-text="My grandmother was born around 1910 in Minnesota, and I only know her maiden name and the town. Tell me where to start looking, and what questions to ask my cousins.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A starting checklist. Ask it what it&#x27;s unsure about, and it will tell you.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 09</div>
+        <h3>Keep a houseplant alive</h3>
+        <blockquote>I have a peace lily by a north window and the leaves keep turning yellow. I water it every Sunday. What am I doing wrong, and what should I try first?</blockquote>
+        <button class="copy" type="button" data-text="I have a peace lily by a north window and the leaves keep turning yellow. I water it every Sunday. What am I doing wrong, and what should I try first?">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A likely cause and one thing to change. Tell it what happened a week later.</p>
+      </article>
+      <article class="prompt">
+        <div class="n">Prompt 10</div>
+        <h3>Pick one project</h3>
+        <blockquote>I have too many things I want to do this year: clean out the garage, learn watercolor, write down family recipes, and plan a reunion. Help me pick one to start this month, and tell me why.</blockquote>
+        <button class="copy" type="button" data-text="I have too many things I want to do this year: clean out the garage, learn watercolor, write down family recipes, and plan a reunion. Help me pick one to start this month, and tell me why.">Copy prompt</button>
+        <p class="expect"><strong>What to expect:</strong> A choice with reasons. If you disagree, say so; it&#x27;s your call, not the computer&#x27;s.</p>
       </article>
     </div>
     <p class="safety">Leave out passwords, account numbers, and anything you wouldn&rsquo;t put on a postcard.</p>
@@ -218,8 +262,8 @@
 
 <section class="closing">
   <div class="wrap">
-    <p class="line">I made this for people who&rsquo;ve been told AI is either magic or a menace. It&rsquo;s neither. It&rsquo;s a tool, and you&rsquo;re allowed to enjoy it.</p>
-    <div class="sig">Kevin</div>
+    <p class="line">This show is for people who&rsquo;ve been told AI is either magic or a menace. It&rsquo;s neither. It&rsquo;s a tool, and you&rsquo;re allowed to enjoy it.</p>
+    <div class="sig">Doc</div>
     <a class="button" href="https://www.youtube.com/channel/UCXjEt8_LbS8QhRSessrKehA?sub_confirmation=1">Subscribe on YouTube</a>
   </div>
 </section>
